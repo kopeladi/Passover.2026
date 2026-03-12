@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passover Trivia Quiz 🎉</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap');
+
+    :root {
+      --mustard:  #F5A623;
+      --deep-blue:#1B2A6B;
+      --warm-orange:#E8531A;
+      --teal:     #0E8C8C;
+      --pink:     #E91E8C;
+      --green:    #27AE60;
+      --red:      #E74C3C;
+      --white:    #FFFDF7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--deep-blue);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* ── CONFETTI ── */
+    .confetti-piece {
+      position: fixed;
+      width: 12px; height: 12px;
+      top: -20px;
+      animation: confetti-fall linear forwards;
+      z-index: 999;
+      border-radius: 2px;
+    }
+    @keyframes confetti-fall {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ── STARS BG ── */
+    .stars {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(245,166,35,.15) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 70%, rgba(14,140,140,.15) 0%, transparent 50%);
+    }
+
+    /* ── SCREEN WRAPPER ── */
+    .screen {
+      position: relative; z-index: 1;
+      width: min(700px, 96vw);
+      padding: 0 8px;
+      display: none;
+      animation: fadeIn .5s ease;
+    }
+    .screen.active { display: flex; flex-direction: column; align-items: center; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── INTRO SCREEN ── */
+    #screen-intro {
+      text-align: center;
+      gap: 24px;
+    }
+    .intro-emoji {
+      font-size: clamp(80px, 15vw, 120px);
+      animation: bounce 1.2s infinite alternate;
+      display: block;
+    }
+    @keyframes bounce {
+      from { transform: translateY(0) rotate(-5deg); }
+      to   { transform: translateY(-18px) rotate(5deg); }
+    }
+    .intro-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(36px, 8vw, 64px);
+      color: var(--mustard);
+      text-shadow: 3px 3px 0 #000, 6px 6px 0 rgba(0,0,0,.3);
+      line-height: 1.1;
+    }
+    .intro-sub {
+      font-size: clamp(16px, 3vw, 22px);
+      color: var(--white);
+      opacity: .9;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--warm-orange);
+      color: #fff;
+      font-weight: 900;
+      font-size: 18px;
+      padding: 8px 24px;
+      border-radius: 50px;
+      box-shadow: 0 4px 0 rgba(0,0,0,.3);
+    }
+
+    /* ── QUESTION SCREEN ── */
+    #screen-quiz { gap: 20px; }
+
+    .progress-bar-wrap {
+      width: 100%;
+      background: rgba(255,255,255,.15);
+      border-radius: 50px;
+      height: 10px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--mustard), var(--warm-orange));
+      border-radius: 50px;
+      transition: width .6s ease;
+    }
+    .progress-label {
+      color: rgba(255,255,255,.7);
+      font-size: 14px;
+      align-self: flex-end;
+    }
+
+    .question-card {
+      width: 100%;
+      background: var(--white);
+      border-radius: 24px;
+      padding: 28px 32px;
+      box-shadow: 0 8px 0 rgba(0,0,0,.25), 0 20px 40px rgba(0,0,0,.3);
+      text-align: center;
+    }
+    .q-emoji {
+      font-size: clamp(56px, 10vw, 80px);
+      display: block;
+      margin-bottom: 12px;
+      animation: wiggle .6s ease;
+    }
+    @keyframes wiggle {
+      0%,100% { transform: rotate(0deg); }
+      25%      { transform: rotate(-8deg); }
+      75%      { transform: rotate(8deg); }
+    }
+    .q-number {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .q-text {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(22px, 4.5vw, 32px);
+      color: var(--deep-blue);
+      line-height: 1.3;
+    }
+
+    /* ── ANSWERS GRID ── */
+    .answers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      width: 100%;
+    }
+    .ans-btn {
+      background: var(--white);
+      border: 3px solid transparent;
+      border-radius: 18px;
+      padding: 18px 16px;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(15px, 2.5vw, 18px);
+      font-weight: 700;
+      color: var(--deep-blue);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform .15s, box-shadow .15s, background .2s;
+      box-shadow: 0 4px 0 rgba(0,0,0,.2);
+      text-align: left;
+    }
+    .ans-btn:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 0 rgba(0,0,0,.2);
+    }
+    .ans-btn:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: 0 2px 0 rgba(0,0,0,.2);
+    }
+    .ans-btn .ans-icon { font-size: 28px; flex-shrink: 0; }
+    .ans-btn .ans-label { line-height: 1.3; }
+
+    .ans-btn.correct {
+      background: var(--green);
+      color: #fff;
+      border-color: #1e8449;
+      animation: pop .4s ease;
+    }
+    .ans-btn.wrong {
+      background: var(--red);
+      color: #fff;
+      border-color: #a93226;
+      animation: shake .4s ease;
+    }
+    .ans-btn.reveal {
+      background: rgba(39,174,96,.15);
+      border-color: var(--green);
+      color: var(--deep-blue);
+    }
+    @keyframes pop {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      25%      { transform: translateX(-8px); }
+      75%      { transform: translateX(8px); }
+    }
+
+    /* ── FEEDBACK BOX ── */
+    .feedback-box {
+      width: 100%;
+      border-radius: 18px;
+      padding: 18px 24px;
+      font-size: clamp(15px, 2.5vw, 18px);
+      font-weight: 700;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all .35s ease;
+      display: none;
+    }
+    .feedback-box.show {
+      opacity: 1;
+      transform: translateY(0);
+      display: block;
+    }
+    .feedback-box.correct-fb {
+      background: linear-gradient(135deg, #27AE60, #1e8449);
+      color: #fff;
+      box-shadow: 0 4px 0 rgba(0,0,0,.2);
+    }
+    .feedback-box.wrong-fb {
+      background: linear-gradient(135deg, #E74C3C, #a93226);
+      color: #fff;
+      box-shadow: 0 4px 0 rgba(0,0,0,.2);
+    }
+    .feedback-box .fb-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(20px, 4vw, 28px);
+      margin-bottom: 4px;
+    }
+
+    /* ── NEXT BUTTON ── */
+    .next-btn {
+      display: none;
+      background: linear-gradient(135deg, var(--mustard), var(--warm-orange));
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 16px 48px;
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(18px, 3.5vw, 24px);
+      cursor: pointer;
+      box-shadow: 0 5px 0 rgba(0,0,0,.25);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .next-btn.show { display: block; animation: fadeIn .3s ease; }
+    .next-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 0 rgba(0,0,0,.25); }
+    .next-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+
+    /* ── SCORE SCREEN ── */
+    #screen-score {
+      text-align: center;
+      gap: 22px;
+    }
+    .score-emoji { font-size: clamp(80px, 15vw, 110px); display: block; animation: bounce 1.2s infinite alternate; }
+    .score-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(32px, 7vw, 56px);
+      line-height: 1.1;
+    }
+    .score-number {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(56px, 12vw, 96px);
+      color: var(--mustard);
+      text-shadow: 3px 3px 0 #000;
+      line-height: 1;
+    }
+    .score-label { color: rgba(255,255,255,.8); font-size: clamp(16px, 3vw, 22px); }
+    .score-message {
+      background: rgba(255,255,255,.1);
+      border: 2px solid rgba(255,255,255,.2);
+      border-radius: 18px;
+      padding: 20px 28px;
+      color: #fff;
+      font-size: clamp(15px, 2.5vw, 19px);
+      max-width: 500px;
+    }
+    .score-review {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .review-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,.08);
+      border-radius: 14px;
+      padding: 12px 18px;
+      color: #fff;
+      font-size: clamp(13px, 2vw, 16px);
+      text-align: left;
+    }
+    .review-item .ri-icon { font-size: 22px; flex-shrink: 0; }
+    .review-item .ri-q { flex: 1; opacity: .85; }
+    .review-item .ri-result { font-size: 20px; flex-shrink: 0; }
+
+    .restart-btn {
+      background: var(--pink);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 16px 48px;
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(18px, 3.5vw, 24px);
+      cursor: pointer;
+      box-shadow: 0 5px 0 rgba(0,0,0,.25);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .restart-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 0 rgba(0,0,0,.25); }
+
+    /* ── BIG START BUTTON ── */
+    .start-btn {
+      background: linear-gradient(135deg, var(--pink), var(--warm-orange));
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 20px 56px;
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(22px, 4vw, 30px);
+      cursor: pointer;
+      box-shadow: 0 6px 0 rgba(0,0,0,.3);
+      transition: transform .15s, box-shadow .15s;
+      animation: pulse 2s infinite;
+    }
+    .start-btn:hover { transform: translateY(-4px); box-shadow: 0 10px 0 rgba(0,0,0,.3); animation: none; }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50%      { transform: scale(1.04); }
+    }
+
+    /* ── SCORE COLORS ── */
+    .score-gold  { color: #FFD700; }
+    .score-silver{ color: #C0C0C0; }
+    .score-blue  { color: #74B9FF; }
+    .score-teal  { color: #81ECEC; }
+  </style>
+</head>
+<body>
+<div class="stars"></div>
+
+<!-- ═══════════ INTRO SCREEN ═══════════ -->
+<div id="screen-intro" class="screen active">
+  <span class="intro-emoji">🪄</span>
+  <h1 class="intro-title">Passover<br>Trivia Time!</h1>
+  <p class="intro-sub">Think you know the story? Let's find out! 😎</p>
+  <span class="badge">7 Questions · Earn Points · Have Fun!</span>
+  <button class="start-btn" onclick="startQuiz()">Let's Go! 🚀</button>
+</div>
+
+<!-- ═══════════ QUIZ SCREEN ═══════════ -->
+<div id="screen-quiz" class="screen">
+  <div style="width:100%; display:flex; flex-direction:column; gap:6px;">
+    <div class="progress-label" id="progress-label">Question 1 of 7</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="question-card">
+    <span class="q-emoji" id="q-emoji">❓</span>
+    <div class="q-number" id="q-number">QUESTION 1</div>
+    <div class="q-text" id="q-text">Loading...</div>
+  </div>
+
+  <div class="answers-grid" id="answers-grid"></div>
+
+  <div class="feedback-box" id="feedback-box">
+    <div class="fb-title" id="fb-title"></div>
+    <div id="fb-detail"></div>
+  </div>
+
+  <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next ➡️</button>
+</div>
+
+<!-- ═══════════ SCORE SCREEN ═══════════ -->
+<div id="screen-score" class="screen">
+  <span class="score-emoji" id="score-emoji">🏆</span>
+  <div class="score-title" id="score-title" style="color:#fff"></div>
+  <div>
+    <div class="score-number" id="score-number">7/7</div>
+    <div class="score-label">Correct Answers</div>
+  </div>
+  <div class="score-message" id="score-message"></div>
+  <div class="score-review" id="score-review"></div>
+  <button class="restart-btn" onclick="restartQuiz()">Play Again 🔄</button>
+</div>
+
+<script>
+  // ══════════════════════════════════════
+  //  Q U E S T I O N S   D A T A
+  // ══════════════════════════════════════
+  const questions = [
+    {
+      emoji: "🔢",
+      text: "How many plagues hit Egypt?",
+      answers: [
+        { icon: "5️⃣",  label: "Five",    correct: false },
+        { icon: "🔟",  label: "Ten",      correct: true  },
+        { icon: "7️⃣",  label: "Seven",   correct: false },
+        { icon: "1️⃣2️⃣", label: "Twelve", correct: false },
+      ],
+      correctFeedback: "YES! 10 epic plagues — frogs, locusts, darkness and more! 🐸🌑🦟",
+      wrongFeedback: "It was 10 plagues! God really meant business 💪"
+    },
+    {
+      emoji: "🍞",
+      text: "What do we eat instead of bread?",
+      answers: [
+        { icon: "🥖", label: "Baguette",  correct: false },
+        { icon: "🌮", label: "Tortilla",  correct: false },
+        { icon: "🫓", label: "Matzah",    correct: true  },
+        { icon: "🥐", label: "Croissant", correct: false },
+      ],
+      correctFeedback: "Matzah! No time to wait — they ran out of Egypt fast! 🏃💨",
+      wrongFeedback: "It's Matzah! The original cracker — no yeast allowed 😄"
+    },
+    {
+      emoji: "🌊",
+      text: "Which sea did Moses split?",
+      answers: [
+        { icon: "🌊", label: "The Red Sea",        correct: true  },
+        { icon: "🏊", label: "The Mediterranean",  correct: false },
+        { icon: "💧", label: "The Dead Sea",       correct: false },
+        { icon: "🌀", label: "The Pacific Ocean",  correct: false },
+      ],
+      correctFeedback: "The Red Sea! One of the most EPIC moments in history! 🌊🙌",
+      wrongFeedback: "The Red Sea! Moses raised his staff — BOOM, it split! 🌊"
+    },
+    {
+      emoji: "🎭",
+      text: "Who told Pharaoh: 'Let My People Go!'?",
+      answers: [
+        { icon: "👑", label: "King Solomon", correct: false },
+        { icon: "🦁", label: "Samson",       correct: false },
+        { icon: "🌿", label: "Moses",         correct: true  },
+        { icon: "📖", label: "Noah",          correct: false },
+      ],
+      correctFeedback: "Moses! The bravest leader EVER — walked into the palace and demanded freedom! 💪",
+      wrongFeedback: "It was Moses! He walked right up to Pharaoh — zero fear! 😎"
+    },
+    {
+      emoji: "🍽️",
+      text: "What's the name of the Passover dinner?",
+      answers: [
+        { icon: "🎉", label: "Shabbat",  correct: false },
+        { icon: "🕍", label: "Seder",    correct: true  },
+        { icon: "🕯️", label: "Havdalah", correct: false },
+        { icon: "🌿", label: "Sukkot",   correct: false },
+      ],
+      correctFeedback: "The SEDER! Best dinner of the year — story, songs, and great food! 🍷🎶",
+      wrongFeedback: "It's the Seder! A dinner with a whole story inside it 📖🍷"
+    },
+    {
+      emoji: "🔴",
+      text: "What was the FIRST plague?",
+      answers: [
+        { icon: "🐸", label: "Frogs",       correct: false },
+        { icon: "🩸", label: "Blood",        correct: true  },
+        { icon: "🦟", label: "Lice",         correct: false },
+        { icon: "🌑", label: "Darkness",     correct: false },
+      ],
+      correctFeedback: "Blood! All the water in Egypt turned to blood — gross but powerful! 🩸😱",
+      wrongFeedback: "The first plague was Blood — every river and lake turned red 🩸"
+    },
+    {
+      emoji: "🍷",
+      text: "How many cups of wine at the Seder?",
+      answers: [
+        { icon: "1️⃣", label: "One",   correct: false },
+        { icon: "2️⃣", label: "Two",   correct: false },
+        { icon: "4️⃣", label: "Four",  correct: true  },
+        { icon: "6️⃣", label: "Six",   correct: false },
+      ],
+      correctFeedback: "FOUR cups! Each one is for freedom — let's drink to liberty! 🍷🍷🍷🍷",
+      wrongFeedback: "Four cups of wine! One for each promise God made to free us 🍷"
+    }
+  ];
+
+  // ══════════════════════════════════════
+  //  S T A T E
+  // ══════════════════════════════════════
+  let currentQ = 0;
+  let score    = 0;
+  let answered = false;
+  let userAnswers = []; // true/false per question
+
+  // ══════════════════════════════════════
+  //  S C R E E N   S W I T C H E R
+  // ══════════════════════════════════════
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  // ══════════════════════════════════════
+  //  S T A R T
+  // ══════════════════════════════════════
+  function startQuiz() {
+    currentQ   = 0;
+    score      = 0;
+    answered   = false;
+    userAnswers = [];
+    show('screen-quiz');
+    renderQuestion();
+  }
+
+  // ══════════════════════════════════════
+  //  R E N D E R   Q U E S T I O N
+  // ══════════════════════════════════════
+  function renderQuestion() {
+    answered = false;
+    const q = questions[currentQ];
+    const total = questions.length;
+    const pct = ((currentQ) / total) * 100;
+
+    document.getElementById('progress-label').textContent = `Question ${currentQ + 1} of ${total}`;
+    document.getElementById('progress-bar').style.width   = pct + '%';
+    document.getElementById('q-emoji').textContent  = q.emoji;
+    document.getElementById('q-emoji').style.animation = 'none';
+    requestAnimationFrame(() => {
+      document.getElementById('q-emoji').style.animation = 'wiggle .6s ease';
+    });
+    document.getElementById('q-number').textContent = `QUESTION ${currentQ + 1}`;
+    document.getElementById('q-text').textContent   = q.text;
+
+    const grid = document.getElementById('answers-grid');
+    grid.innerHTML = '';
+    q.answers.forEach((a, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'ans-btn';
+      btn.innerHTML = `<span class="ans-icon">${a.icon}</span><span class="ans-label">${a.label}</span>`;
+      btn.dataset.index = i;
+      btn.addEventListener('click', () => selectAnswer(i));
+      grid.appendChild(btn);
+    });
+
+    const fb = document.getElementById('feedback-box');
+    fb.className = 'feedback-box';
+    document.getElementById('next-btn').className = 'next-btn';
+  }
+
+  // ══════════════════════════════════════
+  //  S E L E C T   A N S W E R
+  // ══════════════════════════════════════
+  function selectAnswer(idx) {
+    if (answered) return;
+    answered = true;
+
+    const q    = questions[currentQ];
+    const isOk = q.answers[idx].correct;
+    userAnswers.push(isOk);
+    if (isOk) score++;
+
+    const btns = document.querySelectorAll('.ans-btn');
+    btns.forEach((b, i) => {
+      b.disabled = true;
+      if (q.answers[i].correct) {
+        b.classList.add(i === idx ? 'correct' : 'reveal');
+      } else if (i === idx) {
+        b.classList.add('wrong');
+      }
+    });
+
+    const fb = document.getElementById('feedback-box');
+    const fbTitle  = document.getElementById('fb-title');
+    const fbDetail = document.getElementById('fb-detail');
+
+    if (isOk) {
+      fb.className   = 'feedback-box correct-fb show';
+      fbTitle.textContent  = '🎉 Correct! You got it!';
+      fbDetail.textContent = q.correctFeedback;
+      launchConfetti();
+    } else {
+      fb.className   = 'feedback-box wrong-fb show';
+      fbTitle.textContent  = '😬 Oops! Not quite...';
+      fbDetail.textContent = q.wrongFeedback;
+    }
+
+    const isLast = currentQ === questions.length - 1;
+    const nextBtn = document.getElementById('next-btn');
+    nextBtn.textContent = isLast ? 'See My Score 🏆' : 'Next ➡️';
+    nextBtn.className = 'next-btn show';
+  }
+
+  // ══════════════════════════════════════
+  //  N E X T   Q U E S T I O N
+  // ══════════════════════════════════════
+  function nextQuestion() {
+    currentQ++;
+    if (currentQ < questions.length) {
+      renderQuestion();
+    } else {
+      showScore();
+    }
+  }
+
+  // ══════════════════════════════════════
+  //  S H O W   S C O R E
+  // ══════════════════════════════════════
+  function showScore() {
+    show('screen-score');
+    const total = questions.length;
+    const pct   = score / total;
+
+    document.getElementById('score-number').textContent = `${score}/${total}`;
+
+    let emoji, title, msg, cls;
+    if (pct === 1) {
+      emoji = '🏆'; title = 'Perfect Score!';
+      msg = 'You are a true Passover champion! Moses would be proud! 🌟';
+      cls = 'score-gold';
+      launchConfetti(); launchConfetti(); launchConfetti();
+    } else if (pct >= 0.71) {
+      emoji = '🥇'; title = 'Awesome Job!';
+      msg = "Almost perfect! You really know your Exodus story 📖 ✨";
+      cls = 'score-silver';
+      launchConfetti();
+    } else if (pct >= 0.43) {
+      emoji = '👏'; title = 'Not Bad At All!';
+      msg = "You've got the basics down! Read the Haggadah once more 😄";
+      cls = 'score-blue';
+    } else {
+      emoji = '📚'; title = 'Time To Study!';
+      msg = "Hey, at least you know what Matzah is, right? 😂 Try again!";
+      cls = 'score-teal';
+    }
+
+    document.getElementById('score-emoji').textContent = emoji;
+    const titleEl = document.getElementById('score-title');
+    titleEl.textContent = title;
+    titleEl.className = `score-title ${cls}`;
+    document.getElementById('score-message').textContent = msg;
+
+    // Review
+    const reviewEl = document.getElementById('score-review');
+    reviewEl.innerHTML = '';
+    questions.forEach((q, i) => {
+      const ok = userAnswers[i];
+      const div = document.createElement('div');
+      div.className = 'review-item';
+      div.innerHTML = `
+        <span class="ri-icon">${q.emoji}</span>
+        <span class="ri-q">${q.text}</span>
+        <span class="ri-result">${ok ? '✅' : '❌'}</span>
+      `;
+      reviewEl.appendChild(div);
+    });
+
+    // Update progress to 100%
+    document.getElementById('progress-bar').style.width = '100%';
+  }
+
+  // ══════════════════════════════════════
+  //  R E S T A R T
+  // ══════════════════════════════════════
+  function restartQuiz() {
+    show('screen-intro');
+  }
+
+  // ══════════════════════════════════════
+  //  C O N F E T T I
+  // ══════════════════════════════════════
+  const confettiColors = ['#F5A623','#E8531A','#E91E8C','#27AE60','#0E8C8C','#FFD700','#fff'];
+  function launchConfetti() {
+    const count = 60;
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+        el.style.width  = (8 + Math.random() * 10) + 'px';
+        el.style.height = (8 + Math.random() * 10) + 'px';
+        el.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+        el.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+        el.style.animationDelay   = (Math.random() * .5) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3500);
+      }, i * 20);
+    }
+  }
+</script>
+</body>
+</html>

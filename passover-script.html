@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סקריפט — מצגת פסח</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: #F5F0E8;
+    color: #1a1a1a;
+    line-height: 1.7;
+    padding: 32px 16px 80px;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .header-emoji { font-size: 64px; display: block; margin-bottom: 12px; }
+  .header h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(28px, 5vw, 42px);
+    color: #1B2A6B;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .header p {
+    font-size: 16px;
+    color: #666;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* ── TIPS BOX ── */
+  .tips-box {
+    background: #1B2A6B;
+    color: #fff;
+    border-radius: 20px;
+    padding: 24px 28px;
+    margin-bottom: 40px;
+  }
+  .tips-box h2 {
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 14px;
+    color: #F5A623;
+  }
+  .tips-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tips-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .tips-list li .ti { flex-shrink: 0; font-size: 18px; }
+
+  /* ── SLIDE CARD ── */
+  .slide-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.08);
+    page-break-inside: avoid;
+  }
+  .slide-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 24px;
+    color: #fff;
+  }
+  .slide-num {
+    font-family: 'Fredoka One', cursive;
+    font-size: 28px;
+    opacity: .7;
+    flex-shrink: 0;
+    min-width: 36px;
+  }
+  .slide-emoji { font-size: 32px; flex-shrink: 0; }
+  .slide-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(16px, 2.5vw, 22px);
+    line-height: 1.2;
+  }
+
+  /* header colors per slide */
+  .h1 { background: linear-gradient(135deg, #1B2A6B, #0f1a45); }
+  .h2 { background: linear-gradient(135deg, #c47f00, #a06400); }
+  .h3 { background: linear-gradient(135deg, #3E2010, #1a0f08); }
+  .h4 { background: linear-gradient(135deg, #4A148C, #1a0030); }
+  .h5 { background: linear-gradient(135deg, #0D47A1, #006064); }
+  .h6 { background: linear-gradient(135deg, #E65100, #BF360C); }
+  .h7 { background: linear-gradient(135deg, #F9A825, #c47f00); }
+  .h8 { background: linear-gradient(135deg, #880E4F, #4A148C); }
+  .h9 { background: linear-gradient(135deg, #1B5E20, #004D40); }
+
+  .slide-body { padding: 22px 24px; }
+
+  /* ── SCRIPT ── */
+  .script-label {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 10px;
+  }
+  .script-text {
+    background: #F9F6F0;
+    border-right: 4px solid #F5A623;
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px;
+    font-size: 15.5px;
+    line-height: 1.8;
+    color: #222;
+    margin-bottom: 18px;
+    white-space: pre-line;
+  }
+  .script-text strong {
+    background: #FFF3CD;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-weight: 900;
+  }
+  .script-text em {
+    color: #1B2A6B;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  /* ── TIPS PER SLIDE ── */
+  .slide-tips {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .slide-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #EEF2FF;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #1B2A6B;
+    font-weight: 700;
+  }
+  .slide-tip .st-icon { flex-shrink: 0; font-size: 18px; }
+
+  /* ── KEY PHRASE ── */
+  .key-phrase {
+    margin-top: 16px;
+    background: linear-gradient(135deg, #1B2A6B11, #E8531A11);
+    border: 2px dashed #1B2A6B44;
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1B2A6B;
+  }
+  .key-phrase .kp-icon { font-size: 22px; flex-shrink: 0; }
+  .key-phrase .kp-label {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #E8531A;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    text-align: center;
+    color: #ccc;
+    font-size: 20px;
+    margin: 8px 0 28px;
+    letter-spacing: 8px;
+  }
+
+  /* ── FINAL BOX ── */
+  .final-box {
+    background: linear-gradient(135deg, #1B5E20, #004D40);
+    color: #fff;
+    border-radius: 20px;
+    padding: 28px 32px;
+    text-align: center;
+    margin-top: 40px;
+  }
+  .final-box h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 26px;
+    color: #FFD700;
+    margin-bottom: 12px;
+  }
+  .final-box p {
+    font-size: 15px;
+    line-height: 1.7;
+    opacity: .9;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: #fff; padding: 16px; }
+    .slide-card { box-shadow: none; border: 1px solid #ddd; }
+    .tips-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .slide-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <span class="header-emoji">🎤</span>
+    <h1>מה לומר בכל שקף?<br>המדריך שלך למצגת הפסח</h1>
+    <p>קרא את הטקסט שלוש פעמים, תרגל בקול, ותהיה הכוכב של הכיתה! ⭐</p>
+  </div>
+
+  <!-- GLOBAL TIPS -->
+  <div class="tips-box">
+    <h2>💡 טיפים לפני שמתחילים</h2>
+    <ul class="tips-list">
+      <li><span class="ti">🗣️</span> <span>דבר <strong>לאט ובקול רם</strong> — לא רץ, לא לוחש. כאילו אתה מספר סיפור לחבר.</span></li>
+      <li><span class="ti">👀</span> <span>הסתכל על <strong>הקהל</strong>, לא על המסך בלבד. תן לאנשים להרגיש שאתה מדבר אליהם.</span></li>
+      <li><span class="ti">⏸️</span> <span>עצור שנייה אחרי משפטים חשובים — זה גורם להם <strong>להישמע מדהים</strong>.</span></li>
+      <li><span class="ti">😊</span> <span>אם שכחת משהו — <strong>לא נורא!</strong> אמור "and also..." והמשך.</span></li>
+      <li><span class="ti">🎯</span> <span>תרגל כל שקף <strong>שלוש פעמים</strong> בקול לפני ההצגה.</span></li>
+    </ul>
+  </div>
+
+  <!-- ════════════════════════════════
+       SLIDE 1
+  ════════════════════════════════ -->
+  <div class="slide-card">
+    <div class="slide-header h1">
+      <div class="slide-num">01</div>
+      <span class="slide-emoji">🪄</span>
+      <div class="slide-title">שקף פתיחה — "Passover: The Journey to Freedom"</div>
+    </div>
+    <div class="slide-body">
+      <div class="script-label">מה לומר</div>
+      <div class="script-text">
+"Hi everyone! My name is <strong>Jonathan</strong>, and today I'm going to tell you <strong>an amazing story</strong>.
+
+It happened a long, long time ago — <em>more than 3,000 years ago!</em>
+
+It's the story of a whole people — the Jewish people — who were <strong>slaves in Egypt</strong>... and how they finally became <strong>FREE</strong>.
+
+This is the story of <strong>Passover.</strong>"
+      </div>
+      <div class="slide-tips">
+        <div class="slide-tip">
+          <span class="st-icon">⏸️</span>
+          עצור אחרי המילה "FREE" — תן לה להישמע חזק. זה הרגע להביט בקהל.
+        </div>
+        <div class="slide-tip">
+          <span class="st-icon">🎭</span>
+          אפשר לומר "three-thousand years ago" בקול מפתיע — כאילו זה מדהים אותך.
+        </div>
+      </div>
+      <div class="key-phrase">
+        <span class="kp-icon">⭐</span>
+        <div>
+          <span class="kp-label">משפט המפתח</span>
+          "The story of a people who went from <strong>slaves to kings</strong>."
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       SLIDE 2
+  ════════════════════════════════ -->
+  <div class="slide-card">
+    <div class="slide-header h2">
+      <div class="slide-num">02</div>
+      <span class="slide-emoji">🌟</span>
+      <div class="slide-title">ארבעה שמות לחג אחד</div>
+    </div>
+    <div class="slide-body">
+      <div class="script-label">מה לומר</div>
+      <div class="script-text">
+"Did you know that Passover has <strong>four different names?</strong> Let me show you why!
+
+The first name is <em>Passover</em> — because God <strong>passed over</strong> the houses of the Jewish people during the plagues.
+
+The second name is <em>Matzot</em> — because of the special flat bread we eat.
+
+The third name is <em>Spring</em> — because it always happens in <strong>springtime</strong>, when flowers bloom!
+
+And the most important name is <em>Freedom</em> — because that's the <strong>whole point of the story.</strong>"
+      </div>
+      <div class="slide-tips">
+        <div class="slide-tip">
+          <span class="st-icon">☝️</span>
+          כשאתה מזכיר כל שם — הצבע על הקרטיס המתאים בשקף.
+        </div>
+        <div class="slide-tip">
+          <span class="st-icon">🗣️</span>
+          אמור "Freedom" בקול חזק וגאה — זה הכי חשוב!
+        </div>
+      </div>
+      <div class="key-phrase">
+        <span class="kp-icon">⭐</span>
+        <div>
+          <span class="kp-label">משפט המפתח</span>
+          "Four names — but one big idea: <strong>Freedom!</strong>"
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       SLIDE 3
+  ════════════════════════════════ -->
+  <div class="slide-card">
+    <div class="slide-header h3">
+      <div class="slide-num">03</div>
+      <span class="slide-emoji">⛓️</span>
+      <div class="slide-title">חיים במצרים — עבדות</div>
+    </div>
+    <div class="slide-body">
+      <div class="script-label">מה לומר</div>
+      <div class="script-text">
+"But before the freedom — there was <strong>darkness</strong>.
+
+The Jewish people lived in Egypt for <em>400 years</em> as <strong>slaves</strong>.
+
+They had no rights. No choice. Every day they woke up and worked — hard, physical work — <strong>building pyramids</strong> in the burning sun.
+
+They couldn't rest. They couldn't leave. The king of Egypt — called <strong>Pharaoh</strong> — thought he owned them.
+
+Imagine waking up every morning with <em>no freedom</em>. That's what it was like.
+
+But then — something changed."
+      </div>
+      <div class="slide-tips">
+        <div class="slide-tip">
+          <span class="st-icon">🎭</span>
+          הורד קצת את הקול כשאתה מתאר את השעבוד — זה ייצור אווירה כבדה ומרגשת.
+        </div>
+        <div class="slide-tip">
+          <span class="st-icon">⏸️</span>
+          עצור אחרי "But then — something changed" — תן לקהל להתחיל לתהות מה קרה!
+        </div>
+      </div>
+      <div class="key-phrase">
+        <span class="kp-icon">⭐</span>
+        <div>
+          <span class="kp-label">משפט המפתח</span>
+          "Four hundred years of slavery. <strong>That's about to change.</strong>"
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       SLIDE 4
+  ════════════════════════════════ -->
+  <div class="slide-card">
+    <div class="slide-header h4">
+      <div class="slide-num">04</div>
+      <span class="slide-emoji">😱</span>
+      <div class="slide-title">עשר המכות</div>
+    </div>
+    <div class="slide-body">
+      <div class="script-label">מה לומר</div>
+      <div class="script-text">
+"God decided it was time to free the Jewish people.
+
+He sent a man named <strong>Moses</strong> to speak to Pharaoh — and Moses said the most famous words in history:
+
+<em>'Let my people go!'</em>
+
+But Pharaoh said NO.
+
+So God sent <strong>10 plagues</strong> to Egypt. One after another. Each one worse than the last.
+
+First — <strong>blood!</strong> All the water turned red.
+Then — <strong>frogs!</strong> Everywhere. Even in the beds.
+Then — <strong>lice, wild beasts, sick animals, painful boils, giant hail, locusts, darkness...</strong>
+
+And the <strong>tenth plague</strong> — the most powerful — finally made Pharaoh change his mind.
+
+He looked at Moses and said: <em>'GO. Take your people and leave Egypt.'</em>"
+      </div>
+      <div class="slide-tips">
+        <div class="slide-tip">
+          <span class="st-icon">👆</span>
+          בזמן שאתה מונה את המכות — הצבע על האייקונים בשקף אחד אחד.
+        </div>
+        <div class="slide-tip">
+          <span class="st-icon">😄</span>
+          אפשר לומר "Frogs EVERYWHERE — even in the BEDS!" בקול מתרגש — הכיתה תצחק!
+        </div>
+        <div class="slide-tip">
+          <span class="st-icon">🎭</span>
+          כשאתה מחקה את פרעה — שנה קול, כאילו אתה שחקן.
+        </div>
+      </div>
+      <div class="key-phrase">
+        <span class="kp-icon">⭐</span>
+        <div>
+          <span class="kp-label">משפט המפתח</span>
+          "Ten plagues. Ten chances. Pharaoh finally <strong>gave up.</strong>"
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       SLIDE 5
+  ════════════════════════════════ -->
+  <div class="slide-card">
+    <div class="slide-header h5">
+      <div class="slide-num">05</div>
+      <span class="slide-emoji">🌊</span>
+      <div class="slide-title">הבריחה הגדולה — קריעת ים סוף</div>
+    </div>
+    <div class="slide-body">
+      <div class="script-label">מה לומר</div>
+      <div class="script-text">
+"And so — the Jewish people <strong>ran!</strong>
+
+Thousands of people, running out of Egypt as fast as they could.
+
+But then — they reached the <strong>Red Sea.</strong>
+
+The water was in front of them. Pharaoh's army was behind them.
+
+They were <em>stuck.</em>
+
+But Moses lifted his staff — and something <strong>unbelievable</strong> happened.
+
+The sea <em>split in two.</em>
+
+A whole sea — split — right in the middle.
+
+And the people walked through <strong>on dry ground</strong>, with walls of water on both sides.
+
+<em>'Bye bye, Egypt!'</em>"
+      </div>
+      <div class="slide-tips">
+        <div class="slide-tip">
+          <span class="st-icon">🎭</span>
+          כשאתה אומר "the sea SPLIT in two" — פתח את הידיים לשני הצדדים בדרמטיות!
+        </div>
+        <div class="slide-tip">
+          <span class="st-icon">🗣️</span>
+          אמור "Bye bye, Egypt!" בשמחה — זה הרגע המשמח של הסיפור!
+        </div>
+      </div>
+      <div class="key-phrase">
+        <span class="kp-icon">⭐</span>
+        <div>
+          <span class="kp-label">משפט המפתח</span>
+          "A sea that <strong>split in two</strong> — one of the most epic moments in history!"
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       SLIDE 6
+  ════════════════════════════════ -->
+  <div class="slide-card">
+    <div class="slide-header h6">
+      <div class="slide-num">06</div>
+      <span class="slide-emoji">🍽️</span>
+      <div class="slide-title">קערת הסדר</div>
+    </div>
+    <div class="slide-body">
+      <div class="script-label">מה לומר</div>
+      <div class="script-text">
+"Every year, on Passover night, Jewish families sit together for a special dinner called <strong>the Seder</strong>.
+
+On the table — there's a special plate called <em>the Seder Plate</em>.
+
+And every food on it <strong>tells part of the story.</strong>
+
+The <em>Maror</em> — bitter herbs — reminds us of how <strong>hard and bitter</strong> the slavery was.
+
+The <em>Charoset</em> — a sweet mixture of apples and nuts — reminds us that <em>freedom is sweet!</em>
+
+The <em>Zeroah</em> — a piece of meat — represents the <strong>strength</strong> of God.
+
+And the <em>Karpas</em> — a green vegetable dipped in salt water — represents <strong>spring and new beginnings.</strong>
+
+It's not just food. It's <em>history on a plate!</em>"
+      </div>
+      <div class="slide-tips">
+        <div class="slide-tip">
+          <span class="st-icon">😋</span>
+          כשאתה אומר "freedom is sweet" — אפשר לחייך ולהגיד את זה כאילו זה טעים!
+        </div>
+        <div class="slide-tip">
+          <span class="st-icon">☝️</span>
+          הצבע על כל פריט ברשימה שבשקף כשאתה מזכיר אותו.
+        </div>
+      </div>
+      <div class="key-phrase">
+        <span class="kp-icon">⭐</span>
+        <div>
+          <span class="kp-label">משפט המפתח</span>
+          "It's not just food — it's <strong>history on a plate!</strong>"
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       SLIDE 7
+  ════════════════════════════════ -->
+  <div class="slide-card">
+    <div class="slide-header h7">
+      <div class="slide-num">07</div>
+      <span class="slide-emoji">🫓</span>
+      <div class="slide-title">למה מצה?</div>
+    </div>
+    <div class="slide-body">
+      <div class="script-label">מה לומר</div>
+      <div class="script-text">
+"You probably know that on Passover — we don't eat <strong>regular bread.</strong>
+
+We eat <em>Matzah</em> — this flat, crunchy cracker.
+
+But why?!
+
+Because when the people left Egypt — they left <em>really fast.</em>
+
+Like, <strong>REALLY fast.</strong>
+
+There was no time to wait for bread to rise.
+
+So they took the dough as it was — flat — and baked it quickly in the sun.
+
+That's Matzah. The <em>original fast food!</em>
+
+Every time we eat Matzah, we remember: <strong>we left in a hurry — because freedom couldn't wait.</strong>"
+      </div>
+      <div class="slide-tips">
+        <div class="slide-tip">
+          <span class="st-icon">😄</span>
+          "The original fast food!" — תגיד את זה כאילו אתה ממציא בדיחה. הכיתה תאהב!
+        </div>
+        <div class="slide-tip">
+          <span class="st-icon">🗣️</span>
+          אמור "REALLY fast" בקול מוגבר ומופתע.
+        </div>
+      </div>
+      <div class="key-phrase">
+        <span class="kp-icon">⭐</span>
+        <div>
+          <span class="kp-label">משפט המפתח</span>
+          "Freedom couldn't wait. <strong>And Matzah is the proof.</strong>"
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       SLIDE 8
+  ════════════════════════════════ -->
+  <div class="slide-card">
+    <div class="slide-header h8">
+      <div class="slide-num">08</div>
+      <span class="slide-emoji">😎</span>
+      <div class="slide-title">הביטויים הכי מגניבים</div>
+    </div>
+    <div class="slide-body">
+      <div class="script-label">מה לומר</div>
+      <div class="script-text">
+"Before we finish — let me teach you <strong>four phrases</strong> that every Passover pro should know!
+
+First: <em>'From Slaves to Kings'</em> — that's what Passover is all about. The biggest <strong>comeback story</strong> ever.
+
+Second: <em>'Matzah: The Original Cracker'</em> — over three thousand years old, and still delicious!
+
+Third: <em>'Let My People Go!'</em> — the most famous sentence Moses ever said. You can say it too — go ahead, say it with me!
+
+And last: <em>'Freedom is Sweet'</em> — just like the Charoset on the Seder Plate.
+
+These aren't just phrases — they're <strong>the soul of the story.</strong>"
+      </div>
+      <div class="slide-tips">
+        <div class="slide-tip">
+          <span class="st-icon">🎤</span>
+          כשאתה אומר "say it with me!" — חכה רגע שהכיתה תגיד את זה! זה הרגע הכי כיפי.
+        </div>
+        <div class="slide-tip">
+          <span class="st-icon">👋</span>
+          הצבע על כל ביטוי בשקף בזמן שאתה אומר אותו.
+        </div>
+      </div>
+      <div class="key-phrase">
+        <span class="kp-icon">⭐</span>
+        <div>
+          <span class="kp-label">משפט המפתח</span>
+          "Say it with me: <strong>'Let My People Go!'</strong> 🗣️"
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       SLIDE 9
+  ════════════════════════════════ -->
+  <div class="slide-card">
+    <div class="slide-header h9">
+      <div class="slide-num">09</div>
+      <span class="slide-emoji">🏆</span>
+      <div class="slide-title">שקף סיום — טריוויה!</div>
+    </div>
+    <div class="slide-body">
+      <div class="script-label">מה לומר</div>
+      <div class="script-text">
+"So — now you know <strong>the whole story!</strong>
+
+From slavery in Egypt — to the ten plagues — to the splitting of the Red Sea — to Matzah and the Seder Plate.
+
+<em>Three thousand years of history</em> — and it's still one of the most exciting stories ever told.
+
+And now — the fun part!
+
+It's <strong>Trivia Time!</strong>
+
+Let's see who was actually listening... 😏
+
+Get ready — first question coming up!"
+      </div>
+      <div class="slide-tips">
+        <div class="slide-tip">
+          <span class="st-icon">😄</span>
+          אמור "who was actually listening" תוך כדי הסתכלות על הכיתה — כולם יצחקו!
+        </div>
+        <div class="slide-tip">
+          <span class="st-icon">🎯</span>
+          זה הרגע להיראות מלא אנרגיה ושמחה — המצגת הצליחה!
+        </div>
+      </div>
+      <div class="key-phrase">
+        <span class="kp-icon">⭐</span>
+        <div>
+          <span class="kp-label">משפט סיום</span>
+          "Thank you for listening — and <strong>Happy Passover! 🌿</strong>"
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL BOX -->
+  <div class="final-box">
+    <h2>⭐ אתה מוכן! ⭐</h2>
+    <p>
+      קראת את כל הסקריפט — עכשיו תרגל בקול. עשה זאת שלוש פעמים,
+      תעמוד מול מראה, ותרגיש בנוח עם הסיפור.
+      אתה לא צריך לשנן מילה במילה — תבין את הסיפור, ותספר אותו <strong>בדרך שלך.</strong>
+      <br><br>
+      🌿 Good luck! You're going to be amazing! 🌿
+    </p>
+  </div>
+
+</div><!-- /page -->
+</body>
+</html>

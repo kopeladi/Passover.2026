@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Passover: The Journey to Freedom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900;800&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   BASE
+═══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --mustard:    #F5A623;
+  --deep-blue:  #1B2A6B;
+  --warm-orange:#E8531A;
+  --teal:       #0D7A7A;
+  --pink:       #C2185B;
+  --dark-brown: #3E2010;
+  --dark-gray:  #1A1A2E;
+  --green:      #1B5E20;
+  --purple:     #4A148C;
+  --crimson:    #B71C1C;
+  --white:      #FFFDF7;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* ═══════════════════════════════════════
+   SLIDESHOW WRAPPER
+═══════════════════════════════════════ */
+#deck {
+  width: 100vw; height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════
+   SLIDE BASE
+═══════════════════════════════════════ */
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 4vw, 64px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(60px) scale(.97);
+  transition: opacity .55s cubic-bezier(.4,0,.2,1),
+              transform .55s cubic-bezier(.4,0,.2,1);
+  overflow: hidden;
+}
+.slide.active {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(0) scale(1);
+}
+.slide.exit {
+  opacity: 0;
+  transform: translateX(-60px) scale(.97);
+  transition: opacity .35s ease, transform .35s ease;
+}
+
+/* background patterns */
+.slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.slide > * { position: relative; z-index: 1; }
+
+/* ═══════════════════════════════════════
+   SLIDE 1 — WELCOME
+═══════════════════════════════════════ */
+#s1 {
+  background: linear-gradient(135deg, #1B2A6B 0%, #0f1a45 100%);
+}
+#s1::before {
+  background:
+    radial-gradient(ellipse 60% 40% at 85% 20%, rgba(245,166,35,.25) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 10% 80%, rgba(232,83,26,.2) 0%, transparent 60%);
+}
+.s1-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2.5vh, 32px);
+  text-align: center;
+}
+.s1-seder {
+  font-size: clamp(100px, 18vw, 180px);
+  line-height: 1;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,.4));
+}
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-16px) rotate(3deg); }
+}
+.s1-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(40px, 8vw, 96px);
+  color: var(--mustard);
+  text-shadow: 4px 4px 0 rgba(0,0,0,.4), 0 0 60px rgba(245,166,35,.3);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+.s1-sub {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(20px, 3.5vw, 40px);
+  color: rgba(255,255,255,.85);
+  letter-spacing: 4px;
+}
+.s1-tag {
+  display: inline-block;
+  background: var(--warm-orange);
+  color: #fff;
+  font-weight: 900;
+  font-size: clamp(13px, 1.8vw, 18px);
+  padding: 8px 28px;
+  border-radius: 50px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  box-shadow: 0 4px 0 rgba(0,0,0,.3);
+}
+
+/* ═══════════════════════════════════════
+   SLIDE 2 — FOUR NAMES
+═══════════════════════════════════════ */
+#s2 {
+  background: var(--mustard);
+}
+#s2::before {
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,255,255,.25) 0%, transparent 70%);
+}
+.s2-headline {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(28px, 5vw, 56px);
+  color: var(--deep-blue);
+  text-align: center;
+  margin-bottom: clamp(20px, 3vh, 40px);
+  text-shadow: 2px 2px 0 rgba(255,255,255,.4);
+}
+.s2-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(12px, 2vw, 24px);
+  width: min(780px, 92vw);
+}
+.s2-card {
+  border-radius: 24px;
+  padding: clamp(20px, 3vw, 36px) clamp(16px, 2.5vw, 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 0 rgba(0,0,0,.2), 0 20px 40px rgba(0,0,0,.15);
+  transition: transform .2s ease;
+  cursor: default;
+}
+.s2-card:hover { transform: translateY(-6px) rotate(-1deg); }
+.s2-card:nth-child(even):hover { rotate: 1deg; }
+.s2-card-icon { font-size: clamp(44px, 6vw, 72px); }
+.s2-card-name {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(20px, 3vw, 32px);
+  color: #fff;
+  text-shadow: 1px 2px 0 rgba(0,0,0,.3);
+}
+.s2-card-desc {
+  font-size: clamp(11px, 1.5vw, 15px);
+  color: rgba(255,255,255,.85);
+  font-weight: 700;
+  text-align: center;
+}
+.c1 { background: linear-gradient(135deg, #1B2A6B, #0f1a45); }
+.c2 { background: linear-gradient(135deg, #E8531A, #c0390e); }
+.c3 { background: linear-gradient(135deg, #1B5E20, #0f3d14); }
+.c4 { background: linear-gradient(135deg, #B71C1C, #8b1111); }
+
+/* ═══════════════════════════════════════
+   SLIDE 3 — SLAVERY
+═══════════════════════════════════════ */
+#s3 {
+  background: linear-gradient(160deg, #2C1810 0%, #1a0f08 60%, #0d0806 100%);
+}
+#s3::before {
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 50%, rgba(139,90,43,.3) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 90% 20%, rgba(200,100,20,.15) 0%, transparent 60%);
+}
+.s3-inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  width: min(900px, 92vw);
+}
+.s3-visual {
+  flex-shrink: 0;
+  font-size: clamp(100px, 15vw, 160px);
+  animation: slow-move 4s ease-in-out infinite;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,.6));
+}
+@keyframes slow-move {
+  0%,100% { transform: translateX(0) rotate(0deg); }
+  50%      { transform: translateX(8px) rotate(3deg); }
+}
+.s3-content { flex: 1; }
+.s3-label {
+  font-size: clamp(11px, 1.4vw, 14px);
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #8B5A2B;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.s3-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(36px, 6vw, 72px);
+  color: #D4A853;
+  line-height: 1.1;
+  text-shadow: 2px 2px 0 rgba(0,0,0,.5);
+  margin-bottom: 20px;
+}
+.s3-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.s3-fact {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 14px;
+  padding: 14px 20px;
+  color: rgba(255,255,255,.85);
+  font-size: clamp(14px, 1.8vw, 18px);
+  font-weight: 700;
+}
+.s3-fact-icon { font-size: 24px; flex-shrink: 0; }
+
+/* ═══════════════════════════════════════
+   SLIDE 4 — 10 PLAGUES
+═══════════════════════════════════════ */
+#s4 {
+  background: linear-gradient(135deg, #1a0030 0%, #0d001a 100%);
+}
+#s4::before {
+  background:
+    radial-gradient(ellipse 60% 40% at 30% 30%, rgba(180,0,100,.2) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 70% 70%, rgba(100,0,180,.2) 0%, transparent 60%);
+}
+.s4-headline {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(32px, 5.5vw, 64px);
+  color: #fff;
+  text-align: center;
+  margin-bottom: clamp(16px, 2.5vh, 32px);
+}
+.s4-headline span { color: var(--warm-orange); }
+.s4-instruction {
+  font-size: clamp(12px, 1.5vw, 15px);
+  color: rgba(255,255,255,.5);
+  text-align: center;
+  margin-bottom: clamp(12px, 2vh, 24px);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.plagues-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(8px, 1.2vw, 16px);
+  width: min(840px, 94vw);
+}
+.plague-item {
+  background: rgba(255,255,255,.07);
+  border: 2px solid rgba(255,255,255,.1);
+  border-radius: 18px;
+  padding: clamp(10px, 1.5vw, 20px) 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform .2s, background .2s, border-color .2s;
+  opacity: 0;
+  transform: scale(.5) rotate(-10deg);
+}
+.plague-item.revealed {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  transition: all .4s cubic-bezier(.34,1.56,.64,1);
+}
+.plague-item:hover {
+  transform: scale(1.08) rotate(-2deg);
+  background: rgba(255,255,255,.12);
+}
+.plague-item:nth-child(even):hover { rotate: 2deg; }
+.plague-icon { font-size: clamp(28px, 4vw, 48px); }
+.plague-name {
+  font-size: clamp(9px, 1.1vw, 13px);
+  font-weight: 800;
+  color: rgba(255,255,255,.85);
+  text-align: center;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+/* ═══════════════════════════════════════
+   SLIDE 5 — THE ESCAPE
+═══════════════════════════════════════ */
+#s5 {
+  background: linear-gradient(160deg, #0D47A1 0%, #006064 60%, #00695C 100%);
+}
+#s5::before {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 110%, rgba(255,255,255,.15) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 10%, rgba(100,220,255,.2) 0%, transparent 60%);
+}
+.s5-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(16px, 2.5vh, 32px);
+}
+.s5-sea {
+  font-size: clamp(120px, 22vw, 240px);
+  line-height: 1;
+  position: relative;
+}
+.s5-wave-l, .s5-wave-r {
+  display: inline-block;
+  animation: wave-split-l 2.8s ease-in-out infinite alternate;
+}
+.s5-wave-r { animation-name: wave-split-r; }
+@keyframes wave-split-l {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-70px); }
+}
+@keyframes wave-split-r {
+  from { transform: translateX(0); }
+  to   { transform: translateX(70px); }
+}
+.s5-person {
+  position: absolute;
+  font-size: clamp(44px, 7vw, 80px);
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: person-walk 2.5s ease-in-out infinite;
+}
+@keyframes person-walk {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(-10px); }
+}
+.s5-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(48px, 9vw, 100px);
+  color: #fff;
+  text-shadow: 3px 3px 0 rgba(0,0,0,.3), 0 0 60px rgba(100,220,255,.4);
+  line-height: 1;
+}
+.s5-sub {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(20px, 3.5vw, 36px);
+  color: rgba(255,255,255,.8);
+}
+.s5-quote {
+  background: rgba(255,255,255,.1);
+  border: 2px solid rgba(255,255,255,.25);
+  border-radius: 50px;
+  padding: 12px 32px;
+  font-style: italic;
+  font-size: clamp(14px, 2vw, 20px);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ═══════════════════════════════════════
+   SLIDE 6 — SEDER PLATE
+═══════════════════════════════════════ */
+#s6 {
+  background: linear-gradient(135deg, #E65100 0%, #BF360C 100%);
+}
+#s6::before {
+  background:
+    radial-gradient(ellipse 70% 60% at 0% 50%, rgba(255,200,100,.2) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 100% 0%, rgba(255,150,50,.2) 0%, transparent 60%);
+}
+.s6-inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  width: min(900px, 92vw);
+}
+.s6-plate-wrap {
+  flex-shrink: 0;
+  position: relative;
+  width: clamp(180px, 28vw, 280px);
+  height: clamp(180px, 28vw, 280px);
+}
+.s6-plate-bg {
+  width: 100%; height: 100%;
+  background: rgba(255,255,255,.12);
+  border-radius: 50%;
+  border: 4px solid rgba(255,255,255,.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(80px, 14vw, 140px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.3), inset 0 0 40px rgba(255,255,255,.1);
+  animation: slow-spin 20s linear infinite;
+}
+@keyframes slow-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.s6-content { flex: 1; }
+.s6-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(30px, 5vw, 56px);
+  color: #fff;
+  line-height: 1.1;
+  text-shadow: 2px 2px 0 rgba(0,0,0,.3);
+  margin-bottom: clamp(16px, 2.5vh, 28px);
+}
+.s6-title em { color: #FFE082; font-style: normal; }
+.plate-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.plate-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255,255,255,.12);
+  border: 2px solid rgba(255,255,255,.2);
+  border-radius: 14px;
+  padding: 12px 18px;
+  color: #fff;
+  font-size: clamp(13px, 1.7vw, 17px);
+  font-weight: 700;
+  transition: transform .2s, background .2s;
+}
+.plate-item:hover {
+  transform: translateX(6px);
+  background: rgba(255,255,255,.2);
+}
+.plate-item-icon { font-size: 22px; flex-shrink: 0; }
+.plate-item-name { font-weight: 900; }
+.plate-item-desc { color: rgba(255,255,255,.7); font-size: .85em; }
+
+/* ═══════════════════════════════════════
+   SLIDE 7 — WHY MATZAH
+═══════════════════════════════════════ */
+#s7 {
+  background: linear-gradient(135deg, #F9A825 0%, #F57F17 100%);
+}
+#s7::before {
+  background:
+    radial-gradient(ellipse 60% 60% at 0% 100%, rgba(255,255,255,.2) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 100% 0%, rgba(255,255,255,.15) 0%, transparent 60%);
+}
+.s7-inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  width: min(880px, 92vw);
+}
+.s7-matzah {
+  flex-shrink: 0;
+  font-size: clamp(120px, 20vw, 200px);
+  animation: matzah-chase 3s ease-in-out infinite;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,.3));
+  position: relative;
+}
+@keyframes matzah-chase {
+  0%,100% { transform: rotate(-5deg) scale(1); }
+  50%      { transform: rotate(5deg) scale(1.05); }
+}
+.s7-clock {
+  position: absolute;
+  font-size: .45em;
+  bottom: -10px;
+  right: -20px;
+  animation: clock-shake .5s ease-in-out infinite;
+}
+@keyframes clock-shake {
+  0%,100% { transform: rotate(-10deg); }
+  50%      { transform: rotate(10deg); }
+}
+.s7-content { flex: 1; }
+.s7-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(36px, 6.5vw, 72px);
+  color: var(--deep-blue);
+  line-height: 1.1;
+  text-shadow: 2px 2px 0 rgba(255,255,255,.4);
+  margin-bottom: clamp(16px, 2.5vh, 28px);
+}
+.s7-story {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.s7-step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(27,42,107,.1);
+  border: 2px solid rgba(27,42,107,.2);
+  border-radius: 16px;
+  padding: 14px 20px;
+  font-size: clamp(14px, 1.8vw, 18px);
+  font-weight: 700;
+  color: var(--deep-blue);
+}
+.s7-step-icon { font-size: 24px; flex-shrink: 0; }
+
+/* ═══════════════════════════════════════
+   SLIDE 8 — COOL PHRASES
+═══════════════════════════════════════ */
+#s8 {
+  background: linear-gradient(135deg, #4A148C 0%, #880E4F 100%);
+}
+#s8::before {
+  background:
+    radial-gradient(ellipse 60% 60% at 20% 80%, rgba(255,64,129,.2) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 80% 20%, rgba(156,39,176,.3) 0%, transparent 60%);
+}
+.s8-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2.5vh, 32px);
+  width: min(800px, 92vw);
+  text-align: center;
+}
+.s8-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(30px, 5vw, 52px);
+  color: #FFD54F;
+  text-shadow: 2px 2px 0 rgba(0,0,0,.3);
+}
+.phrases-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+.phrase-card {
+  background: rgba(255,255,255,.1);
+  border: 2px solid rgba(255,255,255,.2);
+  border-radius: 20px;
+  padding: clamp(14px, 2vw, 22px) clamp(20px, 3vw, 36px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform .2s, background .2s;
+  cursor: default;
+}
+.phrase-card:hover {
+  transform: scale(1.02);
+  background: rgba(255,255,255,.17);
+}
+.phrase-en {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(16px, 2.5vw, 26px);
+  color: #fff;
+  text-align: left;
+}
+.phrase-he {
+  font-size: clamp(12px, 1.5vw, 15px);
+  color: rgba(255,255,255,.6);
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+.phrase-icon { font-size: clamp(24px, 3.5vw, 36px); flex-shrink: 0; }
+
+/* ═══════════════════════════════════════
+   SLIDE 9 — TRIVIA TIME (END)
+═══════════════════════════════════════ */
+#s9 {
+  background: linear-gradient(135deg, #1B5E20 0%, #004D40 100%);
+}
+#s9::before {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(255,215,0,.2) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 0% 100%, rgba(0,188,212,.15) 0%, transparent 60%);
+}
+.s9-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2.5vh, 32px);
+  text-align: center;
+}
+.s9-trophy {
+  font-size: clamp(80px, 14vw, 140px);
+  animation: trophy-bounce 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,.4));
+}
+@keyframes trophy-bounce {
+  0%,100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-14px) scale(1.05); }
+}
+.s9-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(40px, 8vw, 88px);
+  color: #FFD700;
+  text-shadow: 3px 3px 0 rgba(0,0,0,.4), 0 0 60px rgba(255,215,0,.3);
+  line-height: 1;
+}
+.s9-sub {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(20px, 3.5vw, 36px);
+  color: rgba(255,255,255,.8);
+}
+.s9-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #FFD700, #FF8F00);
+  color: #1B2A6B;
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(18px, 3vw, 28px);
+  padding: clamp(14px, 2vw, 20px) clamp(40px, 6vw, 72px);
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 6px 0 rgba(0,0,0,.3), 0 20px 40px rgba(255,215,0,.3);
+  transition: transform .15s, box-shadow .15s;
+  animation: cta-pulse 2s ease-in-out infinite;
+}
+.s9-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 0 rgba(0,0,0,.3), 0 30px 50px rgba(255,215,0,.4);
+  animation: none;
+}
+@keyframes cta-pulse {
+  0%,100% { transform: scale(1); }
+  50%      { transform: scale(1.04); }
+}
+.s9-hint {
+  font-size: clamp(12px, 1.5vw, 15px);
+  color: rgba(255,255,255,.5);
+  font-weight: 700;
+}
+
+/* ═══════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════ */
+.nav-prev, .nav-next {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  background: rgba(255,255,255,.12);
+  border: 2px solid rgba(255,255,255,.2);
+  color: #fff;
+  width: clamp(40px, 5vw, 56px);
+  height: clamp(40px, 5vw, 56px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(18px, 2.5vw, 24px);
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+  backdrop-filter: blur(10px);
+}
+.nav-prev { left: clamp(12px, 2vw, 24px); }
+.nav-next { right: clamp(12px, 2vw, 24px); }
+.nav-prev:hover, .nav-next:hover {
+  background: rgba(255,255,255,.25);
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* DOTS */
+.dots {
+  position: fixed;
+  bottom: clamp(12px, 2vh, 24px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 100;
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.3);
+  cursor: pointer;
+  transition: background .3s, transform .3s;
+}
+.dot.active {
+  background: #fff;
+  transform: scale(1.4);
+}
+
+/* SLIDE COUNTER */
+.counter {
+  position: fixed;
+  top: clamp(12px, 2vh, 20px);
+  right: clamp(16px, 2.5vw, 28px);
+  z-index: 100;
+  font-size: clamp(11px, 1.4vw, 14px);
+  font-weight: 800;
+  color: rgba(255,255,255,.5);
+  letter-spacing: 2px;
+}
+
+/* KEYBOARD HINT */
+.kb-hint {
+  position: fixed;
+  bottom: clamp(12px, 2vh, 24px);
+  right: clamp(16px, 2.5vw, 28px);
+  font-size: 11px;
+  color: rgba(255,255,255,.3);
+  font-weight: 700;
+  letter-spacing: 1px;
+  z-index: 100;
+}
+
+/* ═══════════════════════════════════════
+   PLAGUE OVERLAY
+═══════════════════════════════════════ */
+#plague-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity .4s ease;
+}
+#plague-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+#plague-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.plague-particle {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+.p-rain {
+  animation: p-rain var(--dur) var(--delay, 0s) infinite linear;
+}
+@keyframes p-rain {
+  from { transform: translateY(-80px) rotate(var(--rot0, 0deg)); opacity: 1; }
+  to   { transform: translateY(110vh)  rotate(var(--rot1, 360deg)); opacity: 0.8; }
+}
+.p-jump {
+  animation: p-jump var(--dur) var(--delay, 0s) infinite ease-in-out;
+}
+@keyframes p-jump {
+  0%,100% { transform: translateY(0) scaleX(1); }
+  40%     { transform: translateY(calc(-1 * var(--height, 100px))) scaleX(0.9); }
+  55%     { transform: translateY(calc(-1 * var(--height, 100px) * 1.05)) scaleX(1); }
+  65%     { transform: translateY(0) scaleX(1.1); }
+}
+.p-swarm {
+  animation: p-swarm var(--dur) var(--delay, 0s) infinite ease-in-out alternate;
+}
+@keyframes p-swarm {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  33%  { transform: translate(var(--mx, 20px), var(--my, -15px)) rotate(var(--r1, 45deg)); }
+  66%  { transform: translate(var(--mx2, -10px), var(--my2, 10px)) rotate(var(--r2, -30deg)); }
+  100% { transform: translate(var(--mx, 20px), var(--my2, 5px)) rotate(var(--r3, 60deg)); }
+}
+.p-float {
+  animation: p-float var(--dur) var(--delay, 0s) infinite ease-in-out alternate;
+}
+@keyframes p-float {
+  0%   { transform: translate(0, 0) rotate(-5deg); opacity: 0.6; }
+  50%  { transform: translate(var(--mx, 30px), calc(var(--my, 20px) - 30px)) rotate(10deg); opacity: 1; }
+  100% { transform: translate(calc(var(--mx, 30px) * 0.5), var(--my, 20px)) rotate(-8deg); opacity: 0.7; }
+}
+@keyframes darkness-flicker {
+  0%, 88%, 100% { opacity: 1; }
+  89%  { opacity: 0.5; }
+  90%  { opacity: 1; }
+  91%  { opacity: 0.3; }
+  92%  { opacity: 0.9; }
+}
+#plague-big-label {
+  position: relative;
+  z-index: 10;
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(52px, 11vw, 110px);
+  color: #fff;
+  text-align: center;
+  line-height: 1.1;
+  padding: 0 20px;
+  animation: label-pop .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes label-pop {
+  from { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+#plague-click-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(12px, 1.8vw, 16px);
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.55);
+  z-index: 10;
+  white-space: nowrap;
+  animation: hint-blink 1.5s ease-in-out infinite;
+}
+@keyframes hint-blink {
+  0%,100% { opacity: 0.4; }
+  50%     { opacity: 1; }
+}
+
+/* ─ RESPONSIVE ─ */
+@media (max-width: 600px) {
+  .s3-inner, .s6-inner, .s7-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .s3-visual, .s6-plate-wrap, .s7-matzah { align-self: center; }
+  .plagues-grid { grid-template-columns: repeat(5, 1fr); }
+  .phrase-card { flex-direction: column; text-align: center; }
+  .phrase-he { text-align: center; }
+  .plate-item-desc { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div id="deck">
+
+  <!-- ══════════ SLIDE 1 ══════════ -->
+  <section class="slide active" id="s1">
+    <div class="s1-inner">
+      <span class="s1-seder">🪄</span>
+      <div class="s1-title">PASSOVER</div>
+      <div class="s1-sub">THE JOURNEY TO FREEDOM</div>
+      <div class="s1-tag">🌿 From Slaves to Kings 🌿</div>
+    </div>
+  </section>
+
+  <!-- ══════════ SLIDE 2 ══════════ -->
+  <section class="slide" id="s2">
+    <div class="s2-headline">Four Names, One Holiday 🌟</div>
+    <div class="s2-grid">
+      <div class="s2-card c1">
+        <span class="s2-card-icon">✨</span>
+        <div class="s2-card-name">Passover</div>
+        <div class="s2-card-desc">The Miracle</div>
+      </div>
+      <div class="s2-card c2">
+        <span class="s2-card-icon">🫓</span>
+        <div class="s2-card-name">Matzot</div>
+        <div class="s2-card-desc">The Bread</div>
+      </div>
+      <div class="s2-card c3">
+        <span class="s2-card-icon">🌸</span>
+        <div class="s2-card-name">Spring</div>
+        <div class="s2-card-desc">The Nature</div>
+      </div>
+      <div class="s2-card c4">
+        <span class="s2-card-icon">🔓</span>
+        <div class="s2-card-name">Freedom</div>
+        <div class="s2-card-desc">The Goal</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ SLIDE 3 ══════════ -->
+  <section class="slide" id="s3">
+    <div class="s3-inner">
+      <span class="s3-visual">🏔️</span>
+      <div class="s3-content">
+        <div class="s3-label">Chapter One</div>
+        <div class="s3-title">Life in Egypt:<br>Hard Work<br>& Chains.</div>
+        <div class="s3-facts">
+          <div class="s3-fact">
+            <span class="s3-fact-icon">⛓️</span>
+            No rights. No freedom.
+          </div>
+          <div class="s3-fact">
+            <span class="s3-fact-icon">🧱</span>
+            Building pyramids all day.
+          </div>
+          <div class="s3-fact">
+            <span class="s3-fact-icon">👎</span>
+            400 years of slavery.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ SLIDE 4 ══════════ -->
+  <section class="slide" id="s4">
+    <div class="s4-headline">10 Plagues! <span>(Watch Out! 😱)</span></div>
+    <div class="s4-instruction">👆 Click anywhere to reveal each plague!</div>
+    <div class="plagues-grid" id="plagues-grid">
+      <!-- inserted by JS -->
+    </div>
+  </section>
+
+  <!-- ══════════ SLIDE 5 ══════════ -->
+  <section class="slide" id="s5">
+    <div class="s5-inner">
+      <div class="s5-sea">
+        <span class="s5-wave-l">🌊</span>
+        <span class="s5-person">🧍</span>
+        <span class="s5-wave-r">🌊</span>
+      </div>
+      <div class="s5-title">Bye Bye<br>Egypt!</div>
+      <div class="s5-sub">Moses raised his staff and…</div>
+      <div class="s5-quote">"Let My People Go!" — Moses, probably 😎</div>
+    </div>
+  </section>
+
+  <!-- ══════════ SLIDE 6 ══════════ -->
+  <section class="slide" id="s6">
+    <div class="s6-inner">
+      <div class="s6-plate-wrap">
+        <div class="s6-plate-bg">🍽️</div>
+      </div>
+      <div class="s6-content">
+        <div class="s6-title">The Seder Plate:<br><em>Taste the History.</em></div>
+        <div class="plate-items">
+          <div class="plate-item">
+            <span class="plate-item-icon">🌿</span>
+            <span><span class="plate-item-name">Maror</span> — <span class="plate-item-desc">Bitter herbs, slavery's taste</span></span>
+          </div>
+          <div class="plate-item">
+            <span class="plate-item-icon">🍎</span>
+            <span><span class="plate-item-name">Charoset</span> — <span class="plate-item-desc">Freedom is sweet! 😋</span></span>
+          </div>
+          <div class="plate-item">
+            <span class="plate-item-icon">🍖</span>
+            <span><span class="plate-item-name">Zeroah</span> — <span class="plate-item-desc">The sacrifice, the strength</span></span>
+          </div>
+          <div class="plate-item">
+            <span class="plate-item-icon">🥚</span>
+            <span><span class="plate-item-name">Beitzah</span> — <span class="plate-item-desc">New beginnings</span></span>
+          </div>
+          <div class="plate-item">
+            <span class="plate-item-icon">🌱</span>
+            <span><span class="plate-item-name">Karpas</span> — <span class="plate-item-desc">Spring is here!</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ SLIDE 7 ══════════ -->
+  <section class="slide" id="s7">
+    <div class="s7-inner">
+      <div class="s7-matzah">
+        🫓
+        <span class="s7-clock">⏰</span>
+      </div>
+      <div class="s7-content">
+        <div class="s7-title">No time<br>to wait!</div>
+        <div class="s7-story">
+          <div class="s7-step">
+            <span class="s7-step-icon">🏃</span>
+            They ran out of Egypt — FAST.
+          </div>
+          <div class="s7-step">
+            <span class="s7-step-icon">⏱️</span>
+            No time for bread to rise.
+          </div>
+          <div class="s7-step">
+            <span class="s7-step-icon">🫓</span>
+            Flat bread = Matzah. Forever.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ SLIDE 8 ══════════ -->
+  <section class="slide" id="s8">
+    <div class="s8-inner">
+      <div class="s8-title">Say It Like a Pro 😎</div>
+      <div class="phrases-grid">
+        <div class="phrase-card">
+          <span class="phrase-icon">👑</span>
+          <div class="phrase-en">"From Slaves to Free People"</div>
+          <div class="phrase-he">מעבדים למלכים</div>
+        </div>
+        <div class="phrase-card">
+          <span class="phrase-icon">🫓</span>
+          <div class="phrase-en">"Matzah: The Original Cracker"</div>
+          <div class="phrase-he">הקרקר המקורי</div>
+        </div>
+        <div class="phrase-card">
+          <span class="phrase-icon">🗣️</span>
+          <div class="phrase-en">"Let My People Go!"</div>
+          <div class="phrase-he">שלח את עמי</div>
+        </div>
+        <div class="phrase-card">
+          <span class="phrase-icon">🍯</span>
+          <div class="phrase-en">"Freedom is Sweet"</div>
+          <div class="phrase-he">החופש מתוק</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ SLIDE 9 ══════════ -->
+  <section class="slide" id="s9">
+    <div class="s9-inner">
+      <span class="s9-trophy">🏆</span>
+      <div class="s9-title">Trivia Time!</div>
+      <div class="s9-sub">Think you know it all? 😏</div>
+      <a href="passover-trivia.html" class="s9-btn">Start the Quiz 🎯</a>
+      <div class="s9-hint">7 questions · earn points · have fun!</div>
+    </div>
+  </section>
+
+</div><!-- /deck -->
+
+<!-- PLAGUE OVERLAY -->
+<div id="plague-overlay" class="hidden">
+  <div id="plague-particles"></div>
+  <div id="plague-big-label"></div>
+  <div id="plague-click-hint">👆 Click to continue</div>
+</div>
+
+<!-- NAV -->
+<button class="nav-prev" id="nav-prev" onclick="changeSlide(-1)">←</button>
+<button class="nav-next" id="nav-next" onclick="changeSlide(1)">→</button>
+<div class="dots" id="dots"></div>
+<div class="counter" id="counter">1 / 9</div>
+<div class="kb-hint">← → KEYS or SWIPE</div>
+
+<script>
+// ══════════════════════════════════════
+//  PLAGUES DATA + ANIMATIONS
+// ══════════════════════════════════════
+const plagues = [
+  { icon:'🩸', name:'Blood',       anim:{ bg:'#5a0000',    label:'🩸 BLOOD!',        color:'#ff6b6b', type:'rain',  emoji:['🩸','💧'],        count:40 } },
+  { icon:'🐸', name:'Frogs',       anim:{ bg:'#0d3b1a',    label:'🐸 FROGS!',        color:'#7fff7f', type:'jump',  emoji:['🐸'],             count:28 } },
+  { icon:'🦟', name:'Lice',        anim:{ bg:'#2a1f0f',    label:'🦟 LICE!',         color:'#d4a040', type:'swarm', emoji:['🦟'],             count:60 } },
+  { icon:'🪲', name:'Wild Beasts', anim:{ bg:'#2a1500',    label:'🪲 WILD BEASTS!',  color:'#ff9933', type:'swarm', emoji:['🪲','🪰','🦟'],   count:45 } },
+  { icon:'🐄', name:'Livestock',   anim:{ bg:'#1a0505',    label:'🐄 LIVESTOCK!',    color:'#ffaaaa', type:'fall',  emoji:['🐄','💀'],         count:18 } },
+  { icon:'🤒', name:'Boils',       anim:{ bg:'#3a0f00',    label:'🤒 BOILS!',        color:'#ff7744', type:'swarm', emoji:['🤒','😖'],         count:22 } },
+  { icon:'🌩️', name:'Hail',       anim:{ bg:'#050520',    label:'⛈️ HAIL!',          color:'#88aaff', type:'rain',  emoji:['🌩️','❄️','🌨️'],  count:35 } },
+  { icon:'🦗', name:'Locusts',     anim:{ bg:'#0f1a00',    label:'🦗 LOCUSTS!',      color:'#aadd44', type:'swarm', emoji:['🦗'],             count:55 } },
+  { icon:'🌑', name:'Darkness',    anim:{ bg:'#000000',    label:'🌑 DARKNESS...',   color:'#555555', type:'dark',  emoji:[],                count:0  } },
+  { icon:'💀', name:'Firstborn',   anim:{ bg:'#0f0008',    label:'💀 FIRSTBORN...', color:'#880020', type:'float', emoji:['💀','👻'],         count:15 } },
+];
+
+// Build plagues grid (all hidden initially)
+const grid = document.getElementById('plagues-grid');
+plagues.forEach(p => {
+  const div = document.createElement('div');
+  div.className = 'plague-item';
+  div.innerHTML = `<span class="plague-icon">${p.icon}</span><span class="plague-name">${p.name}</span>`;
+  grid.appendChild(div);
+});
+
+// ── Plague state ──
+let plagueNextIdx      = 0;
+let plagueOverlayActive = false;
+
+function advancePlague() {
+  if (plagueOverlayActive) {
+    hidePlagueOverlay();
+    plagueOverlayActive = false;
+    if (plagueNextIdx < plagues.length) showNextPlague();
+  } else {
+    if (plagueNextIdx < plagues.length) showNextPlague();
+  }
+}
+
+function showNextPlague() {
+  const idx = plagueNextIdx;
+  document.querySelectorAll('.plague-item')[idx].classList.add('revealed');
+  plagueNextIdx++;
+  showPlagueOverlay(plagues[idx]);
+  plagueOverlayActive = true;
+}
+
+function showPlagueOverlay(plague) {
+  const overlay   = document.getElementById('plague-overlay');
+  const particles = document.getElementById('plague-particles');
+  const label     = document.getElementById('plague-big-label');
+
+  overlay.style.background = plague.anim.bg;
+  overlay.style.animation  = plague.anim.type === 'dark'
+    ? 'darkness-flicker 3s ease-in-out infinite' : 'none';
+
+  particles.innerHTML = '';
+
+  label.textContent = plague.anim.label;
+  label.style.color = plague.anim.color;
+  label.style.textShadow = `0 0 40px ${plague.anim.color}, 3px 3px 0 rgba(0,0,0,.5)`;
+  // restart animation
+  label.style.animation = 'none';
+  label.offsetHeight;
+  label.style.animation = '';
+
+  const { emoji, count, type } = plague.anim;
+  for (let i = 0; i < count; i++) {
+    const p    = document.createElement('span');
+    p.className = 'plague-particle';
+    p.textContent = emoji[i % emoji.length];
+
+    const x     = Math.random() * 95;
+    const size  = 24 + Math.random() * 30;
+    const dur   = (1.5 + Math.random() * 3).toFixed(2);
+    const delay = (Math.random() * -4).toFixed(2);
+
+    p.style.fontSize = size + 'px';
+    p.style.setProperty('--dur',   dur   + 's');
+    p.style.setProperty('--delay', delay + 's');
+
+    if (type === 'rain' || type === 'fall') {
+      p.style.top  = '-80px';
+      p.style.left = x + '%';
+      p.style.setProperty('--rot0', (Math.random() - 0.5) * 40   + 'deg');
+      p.style.setProperty('--rot1', (Math.random() - 0.5) * 360  + 'deg');
+      p.classList.add('p-rain');
+      if (type === 'fall') p.style.setProperty('--dur', (3 + Math.random() * 3).toFixed(2) + 's');
+    } else if (type === 'jump') {
+      p.style.bottom = '0';
+      p.style.top    = 'auto';
+      p.style.left   = x + '%';
+      p.style.setProperty('--height', (60 + Math.random() * 180) + 'px');
+      p.classList.add('p-jump');
+    } else if (type === 'swarm') {
+      p.style.top  = Math.random() * 85 + '%';
+      p.style.left = x + '%';
+      p.style.setProperty('--mx',  (Math.random() - 0.5) * 100 + 'px');
+      p.style.setProperty('--my',  (Math.random() - 0.5) * 70  + 'px');
+      p.style.setProperty('--mx2', (Math.random() - 0.5) * 80  + 'px');
+      p.style.setProperty('--my2', (Math.random() - 0.5) * 60  + 'px');
+      p.style.setProperty('--r1',  (Math.random() - 0.5) * 90  + 'deg');
+      p.style.setProperty('--r2',  (Math.random() - 0.5) * 60  + 'deg');
+      p.style.setProperty('--r3',  (Math.random() - 0.5) * 120 + 'deg');
+      p.classList.add('p-swarm');
+    } else if (type === 'float') {
+      p.style.top  = Math.random() * 80 + '%';
+      p.style.left = x + '%';
+      p.style.setProperty('--mx', (Math.random() - 0.5) * 120 + 'px');
+      p.style.setProperty('--my', (Math.random() - 0.5) * 100 + 'px');
+      p.classList.add('p-float');
+    }
+
+    particles.appendChild(p);
+  }
+
+  overlay.classList.remove('hidden');
+}
+
+function hidePlagueOverlay() {
+  const overlay = document.getElementById('plague-overlay');
+  overlay.classList.add('hidden');
+  setTimeout(() => {
+    if (overlay.classList.contains('hidden'))
+      document.getElementById('plague-particles').innerHTML = '';
+  }, 450);
+}
+
+function resetPlagues() {
+  plagueNextIdx       = 0;
+  plagueOverlayActive = false;
+  hidePlagueOverlay();
+  document.querySelectorAll('.plague-item').forEach(el => el.classList.remove('revealed'));
+}
+
+// Click handlers for plague slide
+document.getElementById('s4').addEventListener('click', advancePlague);
+document.getElementById('plague-overlay').addEventListener('click', advancePlague);
+
+// ══════════════════════════════════════
+//  SLIDESHOW LOGIC
+// ══════════════════════════════════════
+const slides   = document.querySelectorAll('.slide');
+const dotsWrap = document.getElementById('dots');
+const counter  = document.getElementById('counter');
+let current     = 0;
+let isAnimating = false;
+
+// Build dots
+slides.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.addEventListener('click', () => goTo(i));
+  dotsWrap.appendChild(d);
+});
+
+function goTo(index) {
+  if (isAnimating || index === current) return;
+  isAnimating = true;
+
+  const prev = slides[current];
+  const next = slides[index];
+
+  prev.classList.add('exit');
+  prev.classList.remove('active');
+  next.classList.add('active');
+
+  // Reset plagues when leaving or entering slide 4
+  if (current === 3 || index === 3) resetPlagues();
+
+  current = index;
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  counter.textContent = `${current + 1} / ${slides.length}`;
+
+  setTimeout(() => {
+    prev.classList.remove('exit');
+    isAnimating = false;
+  }, 550);
+}
+
+function changeSlide(dir) {
+  const next = current + dir;
+  if (next < 0 || next >= slides.length) return;
+  goTo(next);
+}
+
+// Keyboard — on slide 4, right/space advances plagues instead of slides
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+    e.preventDefault();
+    if (current === 3) advancePlague();
+    else changeSlide(1);
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    changeSlide(-1);
+  }
+});
+
+// Touch / Swipe
+let touchStartX = 0, touchStartY = 0;
+document.addEventListener('touchstart', e => {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+document.addEventListener('touchend', e => {
+  const dx = touchStartX - e.changedTouches[0].clientX;
+  const dy = Math.abs(touchStartY - e.changedTouches[0].clientY);
+  if (Math.abs(dx) > 50 && dy < 60) {
+    if (current === 3 && Math.abs(dx) < 100) return; // small swipe on plague slide = advance
+    changeSlide(dx > 0 ? 1 : -1);
+  }
+}, { passive: true });
+</script>
+</body>
+</html>
